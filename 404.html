@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 - Page Not Found | Vishal</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0066ff;
+      --primary-glow: #00aaff;
+      --bg-dark: #0a0a0f;
+      --text-primary: #ffffff;
+      --text-secondary: #a0aec0;
+      --gradient: linear-gradient(135deg, #0066ff, #00aaff);
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Stars background */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.3); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      33% { transform: translateY(-20px) rotate(5deg); }
+      66% { transform: translateY(-10px) rotate(-3deg); }
+    }
+    @keyframes spin404 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 30px rgba(0,102,255,0.6), 0 0 60px rgba(0,102,255,0.3); }
+      50% { text-shadow: 0 0 60px rgba(0,170,255,0.9), 0 0 100px rgba(0,102,255,0.5); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes orbitRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes counterOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    /* Glow decorations */
+    .glow-1 {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0,102,255,0.15) 0%, transparent 70%);
+      top: -150px;
+      left: -100px;
+      pointer-events: none;
+    }
+    .glow-2 {
+      position: fixed;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(108,99,255,0.12) 0%, transparent 70%);
+      bottom: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    /* Error container */
+    .error-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      animation: slideUp 0.6s ease forwards;
+    }
+
+    /* Astronaut */
+    .astronaut {
+      font-size: 80px;
+      animation: float 5s ease-in-out infinite;
+      margin-bottom: 32px;
+      position: relative;
+    }
+    .astronaut::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 12px;
+      background: radial-gradient(ellipse, rgba(0,102,255,0.3) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    /* 404 number */
+    .error-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .error-number span {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(80px, 15vw, 140px);
+      font-weight: 800;
+      line-height: 1;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glowPulse 3s ease-in-out infinite;
+    }
+    .animated-zero {
+      position: relative;
+      display: inline-block;
+    }
+    .animated-zero::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--primary);
+      border-right-color: var(--primary-glow);
+      animation: spin404 2s linear infinite;
+    }
+
+    /* Error text */
+    .error-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+    .error-description {
+      font-size: clamp(14px, 2.5vw, 17px);
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 40px;
+    }
+
+    /* Action buttons */
+    .error-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: var(--gradient);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: white;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0,102,255,0.5);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 32px;
+      background: transparent;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(0,102,255,0.4);
+    }
+
+    /* Code text */
+    .error-code {
+      margin-top: 36px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 2px;
+    }
+
+    /* Countdown */
+    .countdown {
+      margin-top: 20px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .countdown span {
+      color: var(--primary-glow);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="stars" id="stars"></div>
+<div class="glow-1"></div>
+<div class="glow-2"></div>
+
+<!-- Error Content -->
+<div class="error-container">
+  <div class="astronaut">🧑‍🚀</div>
+
+  <div class="error-number">
+    <span class="four">4</span>
+    <span class="zero animated-zero">0</span>
+    <span class="four">4</span>
+  </div>
+
+  <h1 class="error-title">Page Not Found</h1>
+  <p class="error-description">
+    Oops! The page you're looking for has ventured into the void... 🌌<br>
+    It may have been moved, deleted, or never existed in the first place.
+  </p>
+
+  <div class="error-actions">
+    <a href="/" class="btn-primary">← Back to Home</a>
+    <a href="/#contact" class="btn-outline">Contact Me</a>
+  </div>
+
+  <div class="countdown">
+    Auto-redirecting in <span id="countdown-num">10</span> seconds...
+  </div>
+
+  <p class="error-code">ERROR CODE: 404 | PAGE_NOT_FOUND</p>
+</div>
+
+<script>
+  // Generate stars
+  var starsContainer = document.getElementById('stars');
+  for (var i = 0; i < 120; i++) {
+    var star = document.createElement('div');
+    star.className = 'star';
+    var size = Math.random() * 3 + 1;
+    star.style.cssText = [
+      'width:' + size + 'px',
+      'height:' + size + 'px',
+      'left:' + Math.random() * 100 + '%',
+      'top:' + Math.random() * 100 + '%',
+      '--dur:' + (Math.random() * 4 + 2) + 's',
+      '--delay:' + (Math.random() * 4) + 's'
+    ].join(';');
+    starsContainer.appendChild(star);
+  }
+
+  // Countdown redirect
+  var count = 10;
+  var countEl = document.getElementById('countdown-num');
+  var interval = setInterval(function() {
+    count--;
+    countEl.textContent = count;
+    if (count <= 0) {
+      clearInterval(interval);
+      window.location.href = '/';
+    }
+  }, 1000);
+</script>
+</body>
+</html>
