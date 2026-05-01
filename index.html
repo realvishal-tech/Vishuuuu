@@ -1724,26 +1724,69 @@
       var show = !filter || filter === 'all' || p.category === filter;
       var card = document.createElement('div');
       card.className = 'project-card reveal' + (show ? '' : ' hidden');
-      card.setAttribute('data-category', p.category);
+      card.setAttribute('data-category', p.category || '');
       card.style.transitionDelay = (i * 0.1) + 's';
-      card.innerHTML =
-        '<div class="project-image">' +
-          '<div class="project-image-bg" style="background:' + escHtml(p.gradient || 'linear-gradient(135deg,#0066ff,#00aaff)') + '"></div>' +
-          '<span class="project-icon">' + escHtml(p.icon || '💻') + '</span>' +
-          '<div class="project-overlay">' +
-            '<a href="' + safeUrl(p.liveUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' +
-            '<a href="' + safeUrl(p.githubUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">GitHub →</a>' +
-          '</div>' +
-        '</div>' +
-        '<div class="project-info">' +
-          '<h3>' + escHtml(p.title) + '</h3>' +
-          '<p>' + escHtml(p.description) + '</p>' +
-          '<div class="project-tags">' +
-            (Array.isArray(p.tags) ? p.tags : String(p.tags).split(',')).map(function(t) {
-              return '<span class="project-tag">' + escHtml(t.trim()) + '</span>';
-            }).join('') +
-          '</div>' +
-        '</div>';
+
+      // Build project-image div using DOM APIs (no innerHTML) to prevent XSS
+      var imageDiv = document.createElement('div');
+      imageDiv.className = 'project-image';
+
+      var bgDiv = document.createElement('div');
+      bgDiv.className = 'project-image-bg';
+      bgDiv.style.background = p.gradient || 'linear-gradient(135deg,#0066ff,#00aaff)';
+
+      var iconSpan = document.createElement('span');
+      iconSpan.className = 'project-icon';
+      iconSpan.textContent = p.icon || '💻';
+
+      var overlayDiv = document.createElement('div');
+      overlayDiv.className = 'project-overlay';
+
+      var liveLink = document.createElement('a');
+      liveLink.href = safeUrl(p.liveUrl);
+      liveLink.className = 'project-link';
+      liveLink.target = '_blank';
+      liveLink.rel = 'noopener noreferrer';
+      liveLink.textContent = 'Live Demo ↗';
+
+      var ghLink = document.createElement('a');
+      ghLink.href = safeUrl(p.githubUrl);
+      ghLink.className = 'project-link';
+      ghLink.target = '_blank';
+      ghLink.rel = 'noopener noreferrer';
+      ghLink.textContent = 'GitHub →';
+
+      overlayDiv.appendChild(liveLink);
+      overlayDiv.appendChild(ghLink);
+      imageDiv.appendChild(bgDiv);
+      imageDiv.appendChild(iconSpan);
+      imageDiv.appendChild(overlayDiv);
+
+      // Build project-info div
+      var infoDiv = document.createElement('div');
+      infoDiv.className = 'project-info';
+
+      var h3 = document.createElement('h3');
+      h3.textContent = p.title || '';
+
+      var descP = document.createElement('p');
+      descP.textContent = p.description || '';
+
+      var tagsDiv = document.createElement('div');
+      tagsDiv.className = 'project-tags';
+      (Array.isArray(p.tags) ? p.tags : String(p.tags || '').split(',')).forEach(function(t) {
+        var tagSpan = document.createElement('span');
+        tagSpan.className = 'project-tag';
+        tagSpan.textContent = t.trim();
+        tagsDiv.appendChild(tagSpan);
+      });
+
+      infoDiv.appendChild(h3);
+      infoDiv.appendChild(descP);
+      infoDiv.appendChild(tagsDiv);
+
+      card.appendChild(imageDiv);
+      card.appendChild(infoDiv);
       grid.appendChild(card);
       revealObserver.observe(card);
     });
