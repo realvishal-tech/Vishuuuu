@@ -1303,7 +1303,7 @@
     if (msgs.length > 0) {
       var latest = msgs[msgs.length - 1];
       list.innerHTML =
-        '<div class="activity-item"><span class="activity-icon">📬</span><div class="activity-text"><strong>New message from ' + latest.name + '</strong>' + latest.subject + '</div><span class="activity-time">' + (latest.date || '') + '</span></div>' +
+        '<div class="activity-item"><span class="activity-icon">📬</span><div class="activity-text"><strong>New message from ' + escHtml(latest.name) + '</strong>' + escHtml(latest.subject) + '</div><span class="activity-time">' + escHtml(latest.date || '') + '</span></div>' +
         '<div class="activity-item"><span class="activity-icon">🟢</span><div class="activity-text"><strong>Portfolio Live</strong>Your portfolio is up and running</div><span class="activity-time">Active</span></div>';
     }
   }
@@ -1318,19 +1318,21 @@
     }
     tbody.innerHTML = projects.map(function(p) {
       var tagsHtml = (Array.isArray(p.tags) ? p.tags : String(p.tags).split(',')).map(function(t) {
-        return '<span class="badge badge-blue">' + t.trim() + '</span>';
+        return '<span class="badge badge-blue">' + escHtml(t.trim()) + '</span>';
       }).join(' ');
+      var liveHref = safeUrl(p.liveUrl);
+      var ghHref = safeUrl(p.githubUrl);
       return '<tr>' +
-        '<td class="td-name">' + (p.icon || '') + ' ' + p.title + '</td>' +
-        '<td><span class="badge badge-purple">' + p.category + '</span></td>' +
+        '<td class="td-name">' + escHtml(p.icon || '') + ' ' + escHtml(p.title) + '</td>' +
+        '<td><span class="badge badge-purple">' + escHtml(p.category) + '</span></td>' +
         '<td><div class="tags-list">' + tagsHtml + '</div></td>' +
         '<td style="font-size:13px">' +
-          (p.liveUrl && p.liveUrl !== '#' ? '<a href="' + p.liveUrl + '" target="_blank" style="color:var(--primary-glow)">Live ↗</a> ' : '') +
-          (p.githubUrl && p.githubUrl !== '#' ? '<a href="' + p.githubUrl + '" target="_blank" style="color:var(--text-secondary)">GitHub →</a>' : '') +
+          (liveHref !== '#' ? '<a href="' + escHtml(liveHref) + '" target="_blank" rel="noopener noreferrer" style="color:var(--primary-glow)">Live ↗</a> ' : '') +
+          (ghHref !== '#' ? '<a href="' + escHtml(ghHref) + '" target="_blank" rel="noopener noreferrer" style="color:var(--text-secondary)">GitHub →</a>' : '') +
         '</td>' +
         '<td class="td-actions">' +
-          '<button class="btn-edit" onclick="editProject(' + p.id + ')">✏️ Edit</button>' +
-          '<button class="btn-danger" onclick="deleteProject(' + p.id + ')">🗑</button>' +
+          '<button class="btn-edit" onclick="editProject(' + escHtml(String(p.id)) + ')">✏️ Edit</button>' +
+          '<button class="btn-danger" onclick="deleteProject(' + escHtml(String(p.id)) + ')">🗑</button>' +
         '</td>' +
       '</tr>';
     }).join('');
@@ -1413,19 +1415,20 @@
       return;
     }
     grid.innerHTML = skills.map(function(s) {
+      var pct = parseInt(s.percent) || 0;
       return '<div class="skill-admin-card">' +
         '<div class="skill-admin-top">' +
           '<div class="skill-admin-info">' +
-            '<span class="skill-admin-emoji">' + (s.emoji || '⚡') + '</span>' +
-            '<div><div class="skill-admin-name">' + s.name + '</div><div class="skill-admin-cat">' + (s.category || '') + '</div></div>' +
+            '<span class="skill-admin-emoji">' + escHtml(s.emoji || '⚡') + '</span>' +
+            '<div><div class="skill-admin-name">' + escHtml(s.name) + '</div><div class="skill-admin-cat">' + escHtml(s.category || '') + '</div></div>' +
           '</div>' +
           '<div class="skill-admin-actions">' +
-            '<button class="btn-edit" style="padding:5px 10px;font-size:12px" onclick="editSkill(' + s.id + ')">✏️</button>' +
-            '<button class="btn-danger" style="padding:5px 10px;font-size:12px" onclick="deleteSkill(' + s.id + ')">🗑</button>' +
+            '<button class="btn-edit" style="padding:5px 10px;font-size:12px" onclick="editSkill(' + escHtml(String(s.id)) + ')">✏️</button>' +
+            '<button class="btn-danger" style="padding:5px 10px;font-size:12px" onclick="deleteSkill(' + escHtml(String(s.id)) + ')">🗑</button>' +
           '</div>' +
         '</div>' +
-        '<div class="skill-admin-bar"><div class="skill-admin-fill" style="width:' + s.percent + '%"></div></div>' +
-        '<div class="skill-admin-pct">' + s.percent + '%</div>' +
+        '<div class="skill-admin-bar"><div class="skill-admin-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="skill-admin-pct">' + pct + '%</div>' +
       '</div>';
     }).join('');
   }
@@ -1534,12 +1537,12 @@
     }
     tbody.innerHTML = messages.slice().reverse().map(function(m) {
       return '<tr>' +
-        '<td style="font-size:12px;white-space:nowrap">' + (m.date || '') + '</td>' +
+        '<td style="font-size:12px;white-space:nowrap">' + escHtml(m.date || '') + '</td>' +
         '<td class="td-name">' + escHtml(m.name) + '</td>' +
         '<td><a href="mailto:' + escHtml(m.email) + '" style="color:var(--primary-glow)">' + escHtml(m.email) + '</a></td>' +
         '<td>' + escHtml(m.subject) + '</td>' +
         '<td><div class="msg-preview" title="' + escHtml(m.message) + '">' + escHtml(m.message) + '</div></td>' +
-        '<td><button class="btn-danger" style="padding:5px 10px;font-size:12px" onclick="deleteMessage(' + m.id + ')">🗑</button></td>' +
+        '<td><button class="btn-danger" style="padding:5px 10px;font-size:12px" onclick="deleteMessage(' + parseInt(m.id) + ')">🗑</button></td>' +
       '</tr>';
     }).join('');
   }
@@ -1663,9 +1666,13 @@
     }, 3000);
   }
 
-  /* ===== HTML ESCAPE ===== */
+  /* ===== HTML ESCAPE & URL SAFETY ===== */
   function escHtml(str) {
-    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function safeUrl(url) {
+    var s = String(url || '#').trim();
+    return /^https?:|^#|^\/$/.test(s) ? s : '#';
   }
 
   /* ===== INIT ===== */

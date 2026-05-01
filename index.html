@@ -1639,13 +1639,13 @@
       card.innerHTML =
         '<div class="skill-header">' +
           '<div class="skill-icon-name">' +
-            '<span class="skill-emoji">' + skill.emoji + '</span>' +
-            '<span class="skill-name">' + skill.name + '</span>' +
+            '<span class="skill-emoji">' + escHtml(skill.emoji) + '</span>' +
+            '<span class="skill-name">' + escHtml(skill.name) + '</span>' +
           '</div>' +
-          '<span class="skill-percent">' + skill.percent + '%</span>' +
+          '<span class="skill-percent">' + parseInt(skill.percent) + '%</span>' +
         '</div>' +
         '<div class="skill-bar-bg">' +
-          '<div class="skill-bar" data-progress="' + skill.percent + '"></div>' +
+          '<div class="skill-bar" data-progress="' + parseInt(skill.percent) + '"></div>' +
         '</div>';
       grid.appendChild(card);
       revealObserver.observe(card);
@@ -1728,19 +1728,19 @@
       card.style.transitionDelay = (i * 0.1) + 's';
       card.innerHTML =
         '<div class="project-image">' +
-          '<div class="project-image-bg" style="background:' + (p.gradient || 'linear-gradient(135deg,#0066ff,#00aaff)') + '"></div>' +
-          '<span class="project-icon">' + (p.icon || '💻') + '</span>' +
+          '<div class="project-image-bg" style="background:' + escHtml(p.gradient || 'linear-gradient(135deg,#0066ff,#00aaff)') + '"></div>' +
+          '<span class="project-icon">' + escHtml(p.icon || '💻') + '</span>' +
           '<div class="project-overlay">' +
-            '<a href="' + (p.liveUrl || '#') + '" class="project-link" target="_blank">Live Demo ↗</a>' +
-            '<a href="' + (p.githubUrl || '#') + '" class="project-link" target="_blank">GitHub →</a>' +
+            '<a href="' + safeUrl(p.liveUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>' +
+            '<a href="' + safeUrl(p.githubUrl) + '" class="project-link" target="_blank" rel="noopener noreferrer">GitHub →</a>' +
           '</div>' +
         '</div>' +
         '<div class="project-info">' +
-          '<h3>' + p.title + '</h3>' +
-          '<p>' + p.description + '</p>' +
+          '<h3>' + escHtml(p.title) + '</h3>' +
+          '<p>' + escHtml(p.description) + '</p>' +
           '<div class="project-tags">' +
             (Array.isArray(p.tags) ? p.tags : String(p.tags).split(',')).map(function(t) {
-              return '<span class="project-tag">' + t.trim() + '</span>';
+              return '<span class="project-tag">' + escHtml(t.trim()) + '</span>';
             }).join('') +
           '</div>' +
         '</div>';
@@ -1837,6 +1837,15 @@
         if (el4) el4.textContent = about.yearsCount + '+';
       }
     } catch(e) {}
+  }
+
+  /* ===== HELPERS ===== */
+  function escHtml(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function safeUrl(url) {
+    var s = String(url || '#').trim();
+    return /^https?:|^#|^\/$/.test(s) ? s : '#';
   }
 
   /* ===== TOAST NOTIFICATION ===== */
