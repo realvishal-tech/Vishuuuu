@@ -62,17 +62,16 @@ self.addEventListener('fetch', function(event) {
   event.respondWith(
     caches.match(event.request).then(function(cachedResponse) {
       if (cachedResponse) {
-        // Cache hit - return cached response and update in background
-        var fetchPromise = fetch(event.request).then(function(networkResponse) {
+        // Return cached response immediately; update cache in background (stale-while-revalidate)
+        fetch(event.request).then(function(networkResponse) {
           if (networkResponse && networkResponse.status === 200) {
             var responseToCache = networkResponse.clone();
             caches.open(CACHE_NAME).then(function(cache) {
               cache.put(event.request, responseToCache);
             });
           }
-          return networkResponse;
         }).catch(function() {
-          return cachedResponse;
+          // Network unavailable - cached response is still served below
         });
         return cachedResponse;
       }
